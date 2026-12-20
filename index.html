@@ -170,7 +170,7 @@
       button.stat:hover, button.stat:focus-visible { border-color: var(--accent); background: rgba(134, 230, 202, 0.09); background: color-mix(in srgb, var(--accent) 9%, transparent); transform: translateY(-2px); }
       .stat strong { display: block; margin-bottom: 5px; color: var(--accent); font-size: 1.2rem; }
       .stat span { color: var(--faint); font: .68rem "SFMono-Regular", Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
-      .skills-reveal { max-height: 0; margin: -16px 0 0; overflow: hidden; border: 1px solid transparent; border-radius: 12px; padding: 0 14px; background: rgba(134, 230, 202, 0.04); background: color-mix(in srgb, var(--accent) 4%, transparent); opacity: 0; transform: translateY(-8px); transition: max-height 220ms ease, margin 220ms ease, padding 220ms ease, border-color 220ms ease, opacity 180ms ease, transform 220ms ease; }
+      .skills-reveal { height: 0; margin: -16px 0 0; overflow: hidden; border: 1px solid transparent; border-radius: 12px; padding: 0 14px; background: rgba(134, 230, 202, 0.04); background: color-mix(in srgb, var(--accent) 4%, transparent); opacity: 0; transform: translateY(-8px); transition: height 220ms ease, margin 220ms ease, padding 220ms ease, border-color 220ms ease, opacity 180ms ease, transform 220ms ease; }
       .skills-reveal.is-open { margin: -2px 0 0; border-color: var(--line); padding: 14px; opacity: 1; transform: translateY(0); }
       .skills-reveal-label { margin: 0 0 10px; color: var(--faint); font: .68rem "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
       .skills-reveal-list { gap: 7px; }
@@ -593,30 +593,38 @@
           if (reveal !== panel) {
             reveal.classList.remove('is-open');
             reveal.hidden = true;
-            reveal.style.maxHeight = '';
+            reveal.style.height = '';
           }
         });
         panel.hidden = false;
-        panel.style.maxHeight = '0px';
+        panel.style.height = '0px';
         requestAnimationFrame(() => {
           panel.classList.add('is-open');
-          panel.style.maxHeight = `${panel.scrollHeight}px`;
+          panel.style.height = `${panel.scrollHeight}px`;
+          if (!reducedMotion) {
+            window.setTimeout(() => {
+              if (panel.classList.contains('is-open')) panel.style.height = 'auto';
+            }, 240);
+          } else {
+            panel.style.height = 'auto';
+          }
         });
         [technologyStat, yearsStat].forEach((stat) => stat.setAttribute('aria-expanded', String(stat === trigger)));
       }
 
       function closeReveal(panel, trigger) {
         clearTimeout(revealCloseTimer);
+        panel.style.height = `${panel.offsetHeight}px`;
         panel.classList.remove('is-open');
-        panel.style.maxHeight = '0px';
+        requestAnimationFrame(() => { panel.style.height = '0px'; });
         trigger.setAttribute('aria-expanded', 'false');
         if (reducedMotion) {
           panel.hidden = true;
-          panel.style.maxHeight = '';
+          panel.style.height = '';
         } else {
           revealCloseTimer = setTimeout(() => {
             panel.hidden = true;
-            panel.style.maxHeight = '';
+            panel.style.height = '';
           }, 240);
         }
       }
@@ -624,8 +632,7 @@
       function refreshRevealHeights() {
         [skillsReveal, experienceReveal].forEach((panel) => {
           if (panel.classList.contains('is-open')) {
-            panel.style.maxHeight = 'none';
-            panel.style.maxHeight = `${panel.scrollHeight}px`;
+            panel.style.height = 'auto';
           }
         });
       }
