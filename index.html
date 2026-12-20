@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Personal profile card for Arijit Biswas, Full-Stack Engineer." />
+    <meta name="theme-color" content="#0b1014" />
+    <meta property="og:title" content="Arijit Biswas · Full-Stack Engineer" />
+    <meta property="og:description" content="Personal profile card for Arijit Biswas, Full-Stack Engineer." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1014'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%2386e6ca'%3EAB%3C/text%3E%3C/svg%3E" />
+    <title>Arijit Biswas · Full-Stack Engineer</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1014;
+        --card: rgba(18, 28, 34, 0.82);
+        --card-solid: #121c22;
+        --text: #edf7f5;
+        --muted: #9eb3b3;
+        --faint: #6c8585;
+        --line: rgba(184, 240, 225, 0.16);
+        --accent: #86e6ca;
+        --accent-strong: #4fd1ad;
+        --accent-ink: #082019;
+        --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+      }
+
+      [data-theme="light"] {
+        color-scheme: light;
+        --bg: #eaf2ef;
+        --card: rgba(255, 255, 255, 0.83);
+        --card-solid: #ffffff;
+        --text: #12211f;
+        --muted: #45625c;
+        --faint: #52706a;
+        --line: rgba(24, 79, 67, 0.15);
+        --accent: #197f68;
+        --accent-strong: #10624f;
+        --accent-ink: #f2fffb;
+        --shadow: 0 24px 80px rgba(48, 88, 78, 0.18);
+      }
+
+      [data-accent="mint"] { --accent: #86e6ca; --accent-strong: #4fd1ad; --accent-ink: #082019; }
+      [data-accent="violet"] { --accent: #c2a4ff; --accent-strong: #9367f1; --accent-ink: #160d2d; }
+      [data-accent="blue"] { --accent: #8fc8ff; --accent-strong: #4e9de9; --accent-ink: #071a2c; }
+      [data-accent="coral"] { --accent: #ff9f9c; --accent-strong: #ec6f83; --accent-ink: #321018; }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow-x: hidden;
+        background: var(--bg);
+        background:
+          radial-gradient(circle at 12% 12%, color-mix(in srgb, var(--accent-strong) 18%, transparent), transparent 27rem),
+          radial-gradient(circle at 92% 85%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 24rem),
+          var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        transition: background 300ms ease, color 300ms ease;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: linear-gradient(rgba(134, 230, 202, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(134, 230, 202, 0.05) 1px, transparent 1px);
+        background-image: linear-gradient(color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px);
+        background-size: 42px 42px;
+        content: "";
+        mask-image: linear-gradient(to bottom, black, transparent 80%);
+      }
+
+      button, a { font: inherit; }
+      button { cursor: pointer; }
+      button:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; box-shadow: 0 0 0 6px var(--accent); }
+
+      .skip-link { position: fixed; top: 10px; left: 10px; z-index: 20; transform: translateY(-150%); border-radius: 8px; padding: 10px 14px; background: var(--card-solid); color: var(--text); font-weight: 700; text-decoration: none; }
+      .skip-link:focus-visible { transform: translateY(0); }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+      .page-shell { width: min(100% - 32px, 680px); padding: 28px 0; }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+        color: var(--faint);
+        font: 0.72rem/1.4 "SFMono-Regular", Consolas, monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .theme-toggle {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 12px;
+        background: var(--card);
+        color: var(--muted);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+      }
+      .theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+
+      .toolbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+      .local-time { max-width: 190px; overflow: hidden; border: 0; padding: 4px 0; background: transparent; color: var(--faint); font: inherit; letter-spacing: .08em; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+      .local-time:hover, .local-time:focus-visible { color: var(--text); }
+      .color-picker { display: flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px; background: var(--card); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+      .swatch { width: 13px; height: 13px; border: 2px solid transparent; border-radius: 50%; padding: 0; transition: transform 180ms ease, border-color 180ms ease; }
+      .swatch:hover, .swatch:focus-visible { transform: scale(1.2); }
+      .swatch[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 2px var(--accent); }
+      .swatch-mint { background: #4fd1ad; }
+      .swatch-violet { background: #9367f1; }
+      .swatch-blue { background: #4e9de9; }
+      .swatch-coral { background: #ec6f83; }
+
+      .profile-card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(24px, 5vw, 46px);
+        background: var(--card);
+        background: linear-gradient(145deg, var(--card), color-mix(in srgb, var(--card) 72%, transparent));
+        box-shadow: var(--shadow);
+        -webkit-backdrop-filter: blur(22px);
+        backdrop-filter: blur(22px);
+        animation: rise 700ms cubic-bezier(.2,.8,.2,1) both;
+      }
+      .profile-card::after { position: absolute; top: -90px; right: -80px; width: 250px; height: 250px; border: 1px solid var(--line); border-radius: 50%; box-shadow: 0 0 0 32px rgba(134, 230, 202, 0.025), 0 0 0 64px rgba(134, 230, 202, 0.02); content: ""; pointer-events: none; }
+
+      .identity { display: flex; align-items: center; gap: 18px; }
+      .avatar { display: grid; width: 76px; height: 76px; flex: 0 0 76px; place-items: center; border: 1px solid var(--accent); border-radius: 20px; background: linear-gradient(145deg, var(--accent), var(--accent-strong)); color: var(--accent-ink); font: 1.45rem "SFMono-Regular", Consolas, monospace; cursor: pointer; box-shadow: 0 10px 30px rgba(79, 209, 173, 0.24); box-shadow: 0 10px 30px color-mix(in srgb, var(--accent-strong) 24%, transparent); }
+      .avatar:hover { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M6 5l7 7-7 7' fill='none' stroke='%2386e6ca' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12, pointer; }
+      h1 { margin: 0 0 5px; font-size: clamp(1.75rem, 6vw, 2.55rem); line-height: 1; letter-spacing: -0.055em; }
+      .role { margin: 0; color: var(--accent); font: 0.86rem "SFMono-Regular", Consolas, monospace; }
+      .intro { max-width: 52ch; margin: 30px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+
+      .divider { height: 1px; margin: 28px 0; background: var(--line); }
+      .section-label { margin: 0 0 13px; color: var(--faint); font: 0.7rem "SFMono-Regular", Consolas, monospace; letter-spacing: .13em; text-transform: uppercase; }
+      .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+      .skill { border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; background: rgba(134, 230, 202, 0.07); background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--text); font: 0.82rem "SFMono-Regular", Consolas, monospace; }
+
+      .actions { display: flex; flex-wrap: wrap; gap: 11px; }
+      .action { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 43px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 15px; background: transparent; color: var(--text); text-decoration: none; transition: transform 180ms ease, background 180ms ease, border-color 180ms ease; }
+      .action.primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+      .action:hover, .action:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+      .action:not(.primary):hover { background: rgba(134, 230, 202, 0.1); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+      .explore-control { display: flex; justify-content: center; margin: 18px 0 0; }
+      .explore-button { border: 0; padding: 8px 14px; background: transparent; color: var(--muted); font: 0.75rem "SFMono-Regular", Consolas, monospace; letter-spacing: .05em; }
+      .explore-button:hover, .explore-button:focus-visible { color: var(--accent); transform: translateY(2px); }
+      .explore-arrow { display: inline-block; margin-left: 5px; color: var(--accent); animation: bob 1.8s ease-in-out infinite; }
+
+      .details-panel { margin-top: 18px; border: 1px solid var(--line); border-radius: 24px; padding: clamp(24px, 5vw, 40px); background: var(--card); background: linear-gradient(145deg, var(--card), color-mix(in srgb, var(--card) 72%, transparent)); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
+      .details-heading { display: flex; justify-content: space-between; align-items: start; gap: 18px; }
+      .details-heading h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 5vw, 2.1rem); letter-spacing: -.045em; }
+      .details-heading p { max-width: 42ch; margin: 0; color: var(--muted); line-height: 1.6; }
+      .back-button { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: transparent; color: var(--muted); font-size: .76rem; }
+      .back-button:hover, .back-button:focus-visible { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+      .stats-wrap { position: relative; }
+      .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 26px 0; }
+      .stat { border: 1px solid var(--line); border-radius: 12px; padding: 14px 12px; background: rgba(134, 230, 202, 0.05); background: color-mix(in srgb, var(--accent) 5%, transparent); }
+      button.stat { width: 100%; color: inherit; font: inherit; text-align: left; transition: transform 180ms ease, border-color 180ms ease, background 180ms ease; }
+      button.stat:hover, button.stat:focus-visible { border-color: var(--accent); background: rgba(134, 230, 202, 0.09); background: color-mix(in srgb, var(--accent) 9%, transparent); transform: translateY(-2px); }
+      .stat strong { display: block; margin-bottom: 5px; color: var(--accent); font-size: 1.2rem; }
+      .stat span { color: var(--faint); font: .68rem "SFMono-Regular", Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
+      .skills-reveal { max-height: 0; margin: -16px 0 0; overflow: hidden; border: 1px solid transparent; border-radius: 12px; padding: 0 14px; background: rgba(134, 230, 202, 0.04); background: color-mix(in srgb, var(--accent) 4%, transparent); opacity: 0; transform: translateY(-8px); transition: max-height 220ms ease, margin 220ms ease, padding 220ms ease, border-color 220ms ease, opacity 180ms ease, transform 220ms ease; }
+      .skills-reveal.is-open { max-height: 240px; margin: -2px 0 0; border-color: var(--line); padding: 14px; opacity: 1; transform: translateY(0); }
+      .skills-reveal-label { margin: 0 0 10px; color: var(--faint); font: .68rem "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+      .skills-reveal-list { gap: 7px; }
+      .skills-reveal-list .skill, .experience-list .skill { padding: 7px 9px; font-size: .72rem; }
+      .experience-reveal p { margin: 0 0 10px; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+      .details-label { margin: 26px 0 13px; color: var(--faint); font: .7rem "SFMono-Regular", Consolas, monospace; letter-spacing: .13em; text-transform: uppercase; }
+      .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .project-card { display: flex; flex-direction: column; min-height: 182px; border: 1px solid var(--line); border-radius: 14px; padding: 15px; background: rgba(18, 28, 34, 0.45); background: color-mix(in srgb, var(--card-solid) 45%, transparent); transition: transform 180ms ease, border-color 180ms ease, background 180ms ease; }
+      .project-card:hover { border-color: var(--accent); background: rgba(134, 230, 202, 0.08); background: color-mix(in srgb, var(--accent) 8%, transparent); transform: translateY(-3px); }
+      .project-card h3 { margin: 0 0 8px; font-size: 1rem; }
+      .project-card p { flex: 1; margin: 0 0 14px; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+      .project-links { display: flex; flex-wrap: wrap; gap: 8px; }
+      .project-link { color: var(--accent); font: .72rem "SFMono-Regular", Consolas, monospace; text-decoration: none; }
+      .project-link:hover, .project-link:focus-visible { color: var(--text); text-decoration: underline; }
+      .project-tech { margin-top: 11px; color: var(--faint); font: .65rem "SFMono-Regular", Consolas, monospace; }
+      .project-more { display: block; width: fit-content; margin: 18px auto 0; color: var(--accent); font: .72rem "SFMono-Regular", Consolas, monospace; text-decoration: none; }
+      .project-more:hover, .project-more:focus-visible { color: var(--text); text-decoration: underline; }
+      .is-exploring .profile-card { animation: cardOut 520ms cubic-bezier(.6,0,.8,.2) forwards; }
+      .is-exploring .explore-control { display: none; }
+      .is-exploring .color-picker { display: none; }
+      .is-exploring .theme-toggle { display: none; }
+      .is-exploring .details-panel { animation: panelIn 600ms 220ms cubic-bezier(.2,.8,.2,1) both; }
+      .is-returning .profile-card { animation: cardIn 600ms cubic-bezier(.2,.8,.2,1) both; }
+
+      .footer-note { margin: 18px 3px 0; color: var(--faint); text-align: center; font: 0.72rem "SFMono-Regular", Consolas, monospace; }
+      .shortcut-hint { margin: 7px 3px 0; color: var(--faint); text-align: center; font: 0.65rem "SFMono-Regular", Consolas, monospace; letter-spacing: .04em; }
+      .shortcut-dialog { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(4, 9, 12, 0.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+      .shortcut-dialog[hidden] { display: none; }
+      .shortcut-dialog-card { width: min(100%, 360px); border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: var(--card-solid); box-shadow: var(--shadow); }
+      .shortcut-dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+      .shortcut-dialog-heading h2 { margin: 0; font-size: 1.2rem; letter-spacing: -.03em; }
+      .shortcut-close { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.1rem; line-height: 1; }
+      .shortcut-close:hover, .shortcut-close:focus-visible { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+      .shortcut-list { display: grid; gap: 9px; margin: 0; }
+      .shortcut-row { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: .82rem; }
+      .shortcut-key { min-width: 26px; color: var(--accent); font: .75rem "SFMono-Regular", Consolas, monospace; }
+      @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+        .theme-toggle, .color-picker, .profile-card, .details-panel { background: var(--card-solid); }
+        .shortcut-dialog { background: rgba(4, 9, 12, 0.88); }
+      }
+
+      .terminal-mode { position: fixed; inset: 0; z-index: 30; overflow: auto; background: #050806; color: #8aff80; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+      .terminal-active .page-shell { visibility: hidden; }
+      .terminal-mode::after { position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(138, 255, 128, .035) 4px); box-shadow: inset 0 0 120px rgba(65, 255, 80, .12); content: ""; }
+      .terminal-window { display: flex; width: min(100% - 28px, 920px); height: calc(100vh - 28px); height: calc(100dvh - 28px); min-height: 0; margin: 14px auto; flex-direction: column; border: 1px solid rgba(138, 255, 128, .28); border-radius: 10px; background: rgba(5, 8, 6, .94); box-shadow: 0 0 45px rgba(65, 255, 80, .12); }
+      .terminal-header { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(138, 255, 128, .2); padding: 10px 14px; color: #c6ffc1; font-size: .78rem; }
+      .terminal-dots { display: flex; gap: 6px; }
+      .terminal-dots span { width: 9px; height: 9px; border-radius: 50%; background: #ff716e; }
+      .terminal-dots span:nth-child(2) { background: #ffd166; }
+      .terminal-dots span:nth-child(3) { background: #70e000; }
+      .terminal-output { min-height: 0; flex: 1 1 auto; overflow-y: auto; padding: 18px 18px 8px; font-size: .82rem; line-height: 1.65; }
+      .terminal-line { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .terminal-command { color: #c6ffc1; }
+      .terminal-output-line { color: #8aff80; }
+      .terminal-link { color: #b7ffb0; text-decoration: underline; text-underline-offset: 3px; }
+      .terminal-link:hover, .terminal-link:focus-visible { color: #fff; }
+      .terminal-cursor { display: inline-block; width: .62em; height: 1.1em; margin-left: 2px; vertical-align: -.18em; background: currentColor; animation: terminalBlink 1s steps(1, end) infinite; }
+      .terminal-chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 8px 18px 12px; }
+      .terminal-chip { border: 1px solid rgba(138, 255, 128, .35); border-radius: 5px; padding: 5px 8px; background: transparent; color: #b7ffb0; font: inherit; font-size: .72rem; }
+      .terminal-chip:hover, .terminal-chip:focus-visible { border-color: #8aff80; background: rgba(138, 255, 128, .12); color: #fff; }
+      .terminal-form { display: flex; align-items: center; gap: 8px; padding: 0 18px 18px; color: #c6ffc1; }
+      .terminal-form span { flex: 0 0 auto; }
+      .terminal-input { min-width: 0; flex: 1; border: 0; outline: 0; padding: 0; background: transparent; color: #c6ffc1; font: inherit; caret-color: #8aff80; }
+      .terminal-input:focus-visible { outline: 2px solid #8aff80; outline-offset: 4px; }
+      .terminal-mode.terminal-light { background: #eef6ed; color: #174d22; }
+      .terminal-light .terminal-window { border-color: rgba(23, 77, 34, .35); background: rgba(255, 255, 255, .86); box-shadow: 0 0 45px rgba(23, 77, 34, .12); }
+      .terminal-light .terminal-header { border-color: rgba(23, 77, 34, .2); color: #174d22; }
+      .terminal-light .terminal-output-line, .terminal-light .terminal-form, .terminal-light .terminal-input { color: #174d22; }
+      .terminal-light .terminal-command, .terminal-light .terminal-link { color: #22662d; }
+      .terminal-light .terminal-chip { border-color: rgba(23, 77, 34, .35); color: #22662d; }
+      .terminal-light .terminal-chip:hover, .terminal-light .terminal-chip:focus-visible { border-color: #174d22; background: rgba(23, 77, 34, .1); color: #174d22; }
+      .terminal-light::after { background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(23, 77, 34, .035) 4px); box-shadow: inset 0 0 120px rgba(23, 77, 34, .08); }
+      @keyframes terminalBlink { 50% { opacity: 0; } }
+      @media (hover: none) and (pointer: coarse) { .shortcut-hint { display: none; } }
+
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes cardOut { to { opacity: 0; transform: translateY(-120px) scale(.96); max-height: 0; margin-bottom: -18px; padding-top: 0; padding-bottom: 0; border-width: 0; overflow: hidden; } }
+      @keyframes cardIn { from { opacity: 0; transform: translateY(-120px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes panelIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+      @media (max-width: 600px) { .details-heading { display: block; } .back-button { margin-top: 16px; } .project-grid { grid-template-columns: 1fr; } .project-card { min-height: 0; } }
+      @media (max-width: 480px) { .page-shell { width: min(100% - 22px, 680px); padding: 15px 0; } .topbar { gap: 8px; margin-bottom: 10px; } .local-time { max-width: 150px; font-size: .62rem; } .profile-card, .details-panel { border-radius: 18px; padding: 25px 20px; } .avatar { width: 62px; height: 62px; flex-basis: 62px; border-radius: 16px; font-size: 1.2rem; } .identity { gap: 13px; } .action { flex: 1 1 145px; } .stats { gap: 7px; } .stat { padding: 12px 8px; } .stat strong { font-size: 1rem; } .stat span { font-size: .58rem; } }
+      @media (max-width: 400px) { .local-time { flex: 1 1 auto; max-width: none; overflow: visible; text-overflow: clip; } .local-time #greeting, .local-time #greeting + span { display: none; } .toolbar-actions { flex: 0 0 auto; gap: 5px; } .color-picker { gap: 4px; padding-right: 6px; padding-left: 6px; } .theme-toggle { padding: 7px 8px; font-size: .65rem; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .terminal-cursor { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+    <p class="sr-only" id="statusMessage" role="status" aria-live="polite" aria-atomic="true"></p>
+    <main class="page-shell" id="mainContent" tabindex="-1">
+      <div class="topbar">
+        <button class="local-time" id="localTime" type="button" aria-label="Show local time. Click to switch between 12-hour and 24-hour format.">
+          <span id="greeting" aria-hidden="true"></span><span aria-hidden="true"> · </span><span id="timeValue" aria-hidden="true"></span>
+        </button>
+        <div class="toolbar-actions">
+          <div class="color-picker" aria-label="Choose accent color">
+            <button class="swatch swatch-mint" type="button" data-accent-choice="mint" aria-label="Use mint accent" aria-pressed="true"></button>
+            <button class="swatch swatch-violet" type="button" data-accent-choice="violet" aria-label="Use violet accent" aria-pressed="false"></button>
+            <button class="swatch swatch-blue" type="button" data-accent-choice="blue" aria-label="Use blue accent" aria-pressed="false"></button>
+            <button class="swatch swatch-coral" type="button" data-accent-choice="coral" aria-label="Use coral accent" aria-pressed="false"></button>
+          </div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">☼ <span>light mode</span></button>
+        </div>
+      </div>
+
+      <article class="profile-card" aria-labelledby="profileName">
+        <div class="identity">
+          <div class="avatar" aria-hidden="true">AB</div>
+          <div>
+            <h1 id="profileName">Arijit Biswas</h1>
+            <p class="role" id="profileRole">Full-Stack Engineer</p>
+          </div>
+        </div>
+
+        <p class="intro" id="profileIntro">I build thoughtful digital products from idea to deployment, with a focus on reliable systems, clean interfaces and useful details.</p>
+
+        <div class="divider"></div>
+        <section aria-labelledby="skillsLabel">
+          <h2 class="section-label" id="skillsLabel">core toolkit</h2>
+          <div class="skills" id="skillsList"></div>
+        </section>
+
+        <div class="divider"></div>
+        <section aria-labelledby="contactLabel">
+          <h2 class="section-label" id="contactLabel">let’s connect</h2>
+          <div class="actions">
+            <a class="action primary" id="emailLink" href="mailto:arijitb2611@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+            <a class="action" id="githubLink" href="https://github.com/ClaudeMaxUser" target="_blank" rel="noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
+            <a class="action" id="resumeLink" href="Arijit_Biswas_Resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
+          </div>
+        </section>
+      </article>
+      <div class="explore-control" id="exploreControl">
+        <button class="explore-button" id="exploreButton" type="button" aria-controls="detailsPanel">Explore more <span class="explore-arrow" aria-hidden="true">↓</span></button>
+      </div>
+
+      <section class="details-panel" id="detailsPanel" aria-labelledby="detailsTitle" tabindex="-1" hidden>
+        <div class="details-heading">
+          <div>
+            <h2 id="detailsTitle">What I’ve built</h2>
+            <p>A few projects where product thinking, reliable systems, and practical engineering come together.</p>
+          </div>
+          <button class="back-button" id="backButton" type="button">Back to profile ↑</button>
+        </div>
+
+        <div class="stats-wrap" id="statsWrap">
+          <div class="stats" aria-label="Profile statistics">
+            <button class="stat" type="button" data-stat="years" aria-expanded="false" aria-controls="experienceReveal"></button>
+            <button class="stat" type="button" data-stat="technologies" aria-expanded="false" aria-controls="skillsReveal"></button>
+          </div>
+          <div class="skills-reveal experience-reveal" id="experienceReveal" hidden>
+            <p>Worked across these domains:</p>
+            <div class="skills experience-list" id="experienceList"></div>
+            <p>From requirements to delivery:</p>
+            <div class="skills experience-list" id="deliveryList"></div>
+          </div>
+          <div class="skills-reveal" id="skillsReveal" hidden>
+            <p class="skills-reveal-label">full toolkit</p>
+            <div class="skills skills-reveal-list" id="allSkillsList"></div>
+          </div>
+        </div>
+
+        <h3 class="details-label">featured projects</h3>
+        <div class="project-grid" id="projectGrid"></div>
+        <a class="project-more" id="projectMoreLink" href="https://github.com/ClaudeMaxUser" target="_blank" rel="noreferrer">View more projects on GitHub ↗</a>
+      </section>
+      <p class="footer-note">© 2026 · Designed and built by Arijit Biswas</p>
+      <p class="shortcut-hint" id="shortcutHint"></p>
+    </main>
+
+    <div class="shortcut-dialog" id="shortcutDialog" role="dialog" aria-modal="true" aria-labelledby="shortcutTitle" hidden>
+      <div class="shortcut-dialog-card">
+        <div class="shortcut-dialog-heading">
+          <h2 id="shortcutTitle">Keyboard shortcuts</h2>
+          <button class="shortcut-close" id="shortcutClose" type="button" aria-label="Close keyboard shortcuts">×</button>
+        </div>
+        <div class="shortcut-list" id="shortcutList"></div>
+      </div>
+    </div>
+
+    <section class="terminal-mode" id="terminalMode" role="dialog" aria-modal="true" aria-label="Terminal mode" hidden>
+      <div class="terminal-window">
+        <header class="terminal-header">
+          <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>arijit@portfolio: ~</span>
+        </header>
+        <div class="terminal-output" id="terminalOutput" role="log" aria-live="off"></div>
+        <div class="terminal-chips" id="terminalChips" role="group" aria-label="Terminal commands"></div>
+        <form class="terminal-form" id="terminalForm">
+          <span aria-hidden="true">$</span>
+          <label class="sr-only" for="terminalInput">Terminal command</label>
+          <input class="terminal-input" id="terminalInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input" />
+        </form>
+      </div>
+    </section>
+
+    <script>
+      const SHORTCUTS = [
+        { key: 'T', hint: 'theme', label: 'Toggle light/dark theme', action: 'theme' },
+        { key: 'E', hint: 'explore', label: 'Open or close Explore', action: 'explore' },
+        { key: 'A', hint: 'accent', label: 'Cycle accent color', action: 'accent' },
+        { key: '?', hint: 'help', label: 'Show keyboard shortcuts', action: 'help' }
+      ];
+      const CONFIG = {
+        profile: {
+          name: 'Arijit Biswas',
+          role: 'Full-Stack Engineer',
+          intro: 'I build thoughtful digital products from idea to deployment, with a focus on reliable systems, clean interfaces and useful details.'
+        },
+        skills: ['React.js', 'Node.js', 'PostgreSQL'],
+        allSkills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Node.js', 'Express.js', 'FeathersJS', 'Java', 'Spring Boot', 'PostgreSQL', 'MongoDB', 'Azure DevOps'],
+        stats: [
+          { key: 'years', value: '5+', label: 'years experience' },
+          { key: 'technologies', label: 'technologies' }
+        ],
+        experience: {
+          summary: 'Worked across various domains, from understanding client requirements and designing solutions to implementation and deployment.',
+          domains: ['Fintech', 'IoT', 'Digital signage', 'Ecommerce'],
+          delivery: ['Client requirements', 'Solution design', 'Implementation', 'Deployment']
+        },
+        contact: {
+          email: 'arijitb2611@gmail.com',
+          github: 'https://github.com/ClaudeMaxUser',
+          resume: 'Arijit_Biswas_Resume.pdf'
+        },
+        projects: [
+          {
+            name: 'DropVault',
+            description: 'Encrypted peer-to-peer file transfer directly between browsers.',
+            tech: 'React · WebRTC · Web Crypto',
+            links: [
+              { label: 'View project ↗', href: 'https://claudemaxuser.github.io/DropVault/' },
+              { label: 'GitHub ↗', href: 'https://github.com/ClaudeMaxUser/DropVault' }
+            ]
+          },
+          {
+            name: 'RailInfo',
+            description: 'Real-time railway information with live tracking, search, and maps.',
+            tech: 'Next.js · Node.js · PostgreSQL',
+            links: [
+              { label: 'View project ↗', href: 'https://rail-info-mu.vercel.app/' },
+              { label: 'GitHub ↗', href: 'https://github.com/ClaudeMaxUser/rail-info' }
+            ]
+          },
+          {
+            name: 'DocMind',
+            description: 'AI-powered document Q&A with semantic retrieval and citations.',
+            tech: 'Next.js · RAG · Vector Search',
+            links: [
+              { label: 'View on GitHub ↗', href: 'https://github.com/ClaudeMaxUser/DocMind' }
+            ]
+          }
+        ]
+      };
+
+      const root = document.documentElement;
+      const themeToggle = document.querySelector('#themeToggle');
+      const swatches = document.querySelectorAll('[data-accent-choice]');
+      const pageShell = document.querySelector('.page-shell');
+      const mainContent = document.querySelector('#mainContent');
+      const localTime = document.querySelector('#localTime');
+      const greeting = document.querySelector('#greeting');
+      const timeValue = document.querySelector('#timeValue');
+      const shortcutHint = document.querySelector('#shortcutHint');
+      const shortcutDialog = document.querySelector('#shortcutDialog');
+      const shortcutClose = document.querySelector('#shortcutClose');
+      const shortcutList = document.querySelector('#shortcutList');
+      const statusMessage = document.querySelector('#statusMessage');
+      let lastFocusedElement;
+      let announceChanges = false;
+      const avatar = document.querySelector('.avatar');
+      const profileName = document.querySelector('#profileName');
+      const profileRole = document.querySelector('#profileRole');
+      const profileIntro = document.querySelector('#profileIntro');
+      const emailLink = document.querySelector('#emailLink');
+      const githubLink = document.querySelector('#githubLink');
+      const resumeLink = document.querySelector('#resumeLink');
+      const projectMoreLink = document.querySelector('#projectMoreLink');
+      const exploreButton = document.querySelector('#exploreButton');
+      const backButton = document.querySelector('#backButton');
+      const detailsPanel = document.querySelector('#detailsPanel');
+      const statsWrap = document.querySelector('#statsWrap');
+      const yearsStat = document.querySelector('[data-stat="years"]');
+      const technologyStat = document.querySelector('[data-stat="technologies"]');
+      const skillsReveal = document.querySelector('#skillsReveal');
+      const experienceReveal = document.querySelector('#experienceReveal');
+      const terminalMode = document.querySelector('#terminalMode');
+      const terminalOutput = document.querySelector('#terminalOutput');
+      const terminalChips = document.querySelector('#terminalChips');
+      const terminalForm = document.querySelector('#terminalForm');
+      const terminalInput = document.querySelector('#terminalInput');
+
+      function roundedTechnologyLabel(count) {
+        return `${Math.floor(count / 5) * 5}+`;
+      }
+
+      function renderProfile() {
+        profileName.textContent = CONFIG.profile.name;
+        profileRole.textContent = CONFIG.profile.role;
+        profileIntro.textContent = CONFIG.profile.intro;
+        emailLink.href = `mailto:${CONFIG.contact.email}`;
+        githubLink.href = CONFIG.contact.github;
+        resumeLink.href = CONFIG.contact.resume;
+        projectMoreLink.href = CONFIG.contact.github;
+      }
+
+      function renderSkills() {
+        const skillsList = document.querySelector('#skillsList');
+        CONFIG.skills.forEach((skillName) => {
+          const skill = document.createElement('span');
+          skill.className = 'skill';
+          skill.textContent = skillName;
+          skillsList.appendChild(skill);
+        });
+      }
+
+      function renderAllSkills() {
+        const allSkillsList = document.querySelector('#allSkillsList');
+        CONFIG.allSkills.forEach((skillName) => {
+          const skill = document.createElement('span');
+          skill.className = 'skill';
+          skill.textContent = skillName;
+          allSkillsList.appendChild(skill);
+        });
+      }
+
+      function renderExperience() {
+        const experienceList = document.querySelector('#experienceList');
+        const deliveryList = document.querySelector('#deliveryList');
+        CONFIG.experience.domains.forEach((item) => {
+          const tag = document.createElement('span');
+          tag.className = 'skill';
+          tag.textContent = item;
+          experienceList.appendChild(tag);
+        });
+        CONFIG.experience.delivery.forEach((item) => {
+          const tag = document.createElement('span');
+          tag.className = 'skill';
+          tag.textContent = item;
+          deliveryList.appendChild(tag);
+        });
+      }
+
+      function renderStats() {
+        const statElements = document.querySelectorAll('[data-stat]');
+        CONFIG.stats.forEach((statConfig) => {
+          const statElement = Array.from(statElements).find((element) => element.dataset.stat === statConfig.key);
+          if (!statElement) return;
+          const value = statConfig.key === 'technologies'
+            ? roundedTechnologyLabel(CONFIG.allSkills.length)
+            : statConfig.value;
+          const strong = document.createElement('strong');
+          strong.textContent = value;
+          const label = document.createElement('span');
+          label.textContent = statConfig.label;
+          statElement.append(strong, label);
+        });
+      }
+
+      function renderProjects() {
+        const projectGrid = document.querySelector('#projectGrid');
+        CONFIG.projects.forEach((projectConfig) => {
+          const project = document.createElement('article');
+          project.className = 'project-card';
+
+          const title = document.createElement('h3');
+          title.textContent = projectConfig.name;
+          const description = document.createElement('p');
+          description.textContent = projectConfig.description;
+          const links = document.createElement('div');
+          links.className = 'project-links';
+          projectConfig.links.forEach((linkConfig) => {
+            const link = document.createElement('a');
+            link.className = 'project-link';
+            link.href = linkConfig.href;
+            link.target = '_blank';
+            link.rel = 'noreferrer';
+            link.textContent = linkConfig.label;
+            links.appendChild(link);
+          });
+          const tech = document.createElement('div');
+          tech.className = 'project-tech';
+          tech.textContent = projectConfig.tech;
+
+          project.append(title, description, links, tech);
+          projectGrid.appendChild(project);
+        });
+      }
+
+      renderProfile();
+      renderSkills();
+      renderAllSkills();
+      renderExperience();
+      renderStats();
+      renderProjects();
+
+      function renderShortcuts() {
+        shortcutHint.textContent = SHORTCUTS.filter(({ key }) => key !== '?').map(({ key, hint }) => `${key} ${hint}`).join(' · ');
+        SHORTCUTS.forEach(({ key, label }) => {
+          const row = document.createElement('div');
+          row.className = 'shortcut-row';
+          const keyLabel = document.createElement('span');
+          keyLabel.className = 'shortcut-key';
+          keyLabel.textContent = key;
+          const description = document.createElement('span');
+          description.textContent = label;
+          row.append(keyLabel, description);
+          shortcutList.appendChild(row);
+        });
+      }
+
+      renderShortcuts();
+
+      let revealCloseTimer;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function openReveal(panel, trigger) {
+        clearTimeout(revealCloseTimer);
+        [skillsReveal, experienceReveal].forEach((reveal) => {
+          if (reveal !== panel) {
+            reveal.classList.remove('is-open');
+            reveal.hidden = true;
+            reveal.style.maxHeight = '';
+          }
+        });
+        panel.hidden = false;
+        panel.style.maxHeight = '0px';
+        requestAnimationFrame(() => {
+          panel.classList.add('is-open');
+          panel.style.maxHeight = `${panel.scrollHeight}px`;
+        });
+        [technologyStat, yearsStat].forEach((stat) => stat.setAttribute('aria-expanded', String(stat === trigger)));
+      }
+
+      function closeReveal(panel, trigger) {
+        clearTimeout(revealCloseTimer);
+        panel.classList.remove('is-open');
+        panel.style.maxHeight = '0px';
+        trigger.setAttribute('aria-expanded', 'false');
+        if (reducedMotion) {
+          panel.hidden = true;
+          panel.style.maxHeight = '';
+        } else {
+          revealCloseTimer = setTimeout(() => {
+            panel.hidden = true;
+            panel.style.maxHeight = '';
+          }, 240);
+        }
+      }
+
+      function refreshRevealHeights() {
+        [skillsReveal, experienceReveal].forEach((panel) => {
+          if (panel.classList.contains('is-open')) panel.style.maxHeight = `${panel.scrollHeight}px`;
+        });
+      }
+
+      function toggleReveal(panel, trigger) {
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        if (isOpen) closeReveal(panel, trigger);
+        else openReveal(panel, trigger);
+      }
+
+      yearsStat.addEventListener('click', () => toggleReveal(experienceReveal, yearsStat));
+      technologyStat.addEventListener('click', () => toggleReveal(skillsReveal, technologyStat));
+      window.addEventListener('resize', refreshRevealHeights);
+      document.addEventListener('pointerdown', (event) => {
+        if (!statsWrap.contains(event.target) && !backButton.contains(event.target)) {
+          if (yearsStat.getAttribute('aria-expanded') === 'true') closeReveal(experienceReveal, yearsStat);
+          if (technologyStat.getAttribute('aria-expanded') === 'true') closeReveal(skillsReveal, technologyStat);
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !shortcutDialog.hidden || terminalIsActive()) return;
+        if (yearsStat.getAttribute('aria-expanded') === 'true') closeReveal(experienceReveal, yearsStat);
+        if (technologyStat.getAttribute('aria-expanded') === 'true') closeReveal(skillsReveal, technologyStat);
+        if (pageShell.classList.contains('is-exploring')) backButton.click();
+      });
+
+      function safeGet(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch {
+          return null;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch {
+          // Storage can be unavailable in private browsing or restricted contexts.
+        }
+      }
+
+      function getGreeting(hour) {
+        if (hour >= 5 && hour < 12) return 'good morning';
+        if (hour >= 12 && hour < 17) return 'good afternoon';
+        if (hour >= 17 && hour < 21) return 'good evening';
+        return 'good night';
+      }
+
+      let use12Hour = safeGet('profile-time-format') !== '24';
+      let lastClockKey = '';
+
+      function updateLocalTime() {
+        const now = new Date();
+        const currentGreeting = getGreeting(now.getHours());
+        const clockKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${now.getHours()}-${now.getMinutes()}-${use12Hour ? '12' : '24'}`;
+        if (clockKey === lastClockKey) return;
+        lastClockKey = clockKey;
+        greeting.textContent = currentGreeting;
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        let displayTime;
+        if (use12Hour) {
+          const hour = now.getHours();
+          const displayHour = hour % 12 || 12;
+          displayTime = `${displayHour}:${minutes} ${hour >= 12 ? 'PM' : 'AM'}`;
+        } else {
+          displayTime = `${String(now.getHours()).padStart(2, '0')}:${minutes}`;
+        }
+        timeValue.textContent = displayTime;
+        localTime.setAttribute('aria-label', `Show local time: ${currentGreeting}, ${displayTime}. Click to switch between 12-hour and 24-hour format.`);
+      }
+
+      updateLocalTime();
+      setInterval(updateLocalTime, 1000);
+      localTime.addEventListener('click', () => {
+        use12Hour = !use12Hour;
+        safeSet('profile-time-format', use12Hour ? '12' : '24');
+        updateLocalTime();
+      });
+
+      function setTheme(theme) {
+        root.dataset.theme = theme;
+        const isLight = theme === 'light';
+        themeToggle.innerHTML = isLight ? '☾ <span>dark mode</span>' : '☼ <span>light mode</span>';
+        themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        safeSet('profile-theme', theme);
+        if (announceChanges) statusMessage.textContent = `${isLight ? 'Light' : 'Dark'} theme enabled.`;
+      }
+
+      const savedTheme = safeGet('profile-theme');
+      setTheme(savedTheme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
+
+      function setAccent(accent) {
+        root.dataset.accent = accent;
+        swatches.forEach((swatch) => swatch.setAttribute('aria-pressed', String(swatch.dataset.accentChoice === accent)));
+        safeSet('profile-accent', accent);
+        if (announceChanges) statusMessage.textContent = `${accent} accent enabled.`;
+      }
+
+      setAccent(safeGet('profile-accent') || 'mint');
+      announceChanges = true;
+      swatches.forEach((swatch) => swatch.addEventListener('click', () => setAccent(swatch.dataset.accentChoice)));
+
+      exploreButton.addEventListener('click', () => {
+        detailsPanel.hidden = false;
+        pageShell.classList.remove('is-returning');
+        pageShell.classList.add('is-exploring');
+        statusMessage.textContent = 'Explore panel opened.';
+        setTimeout(() => detailsPanel.focus(), 520);
+      });
+
+      backButton.addEventListener('click', () => {
+        pageShell.classList.remove('is-exploring');
+        pageShell.classList.add('is-returning');
+        detailsPanel.hidden = true;
+        statusMessage.textContent = 'Explore panel closed.';
+        setTimeout(() => {
+          pageShell.classList.remove('is-returning');
+          exploreButton.focus();
+        }, 620);
+      });
+
+      function openShortcutDialog() {
+        lastFocusedElement = document.activeElement;
+        shortcutDialog.hidden = false;
+        shortcutClose.focus();
+      }
+
+      function closeShortcutDialog() {
+        shortcutDialog.hidden = true;
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+      }
+
+      function isTypingTarget(target) {
+        return target instanceof HTMLElement && (target.matches('input, textarea, select, [contenteditable="true"]') || target.isContentEditable);
+      }
+
+      function cycleAccent() {
+        const accents = Array.from(swatches, (swatch) => swatch.dataset.accentChoice);
+        const currentIndex = accents.indexOf(root.dataset.accent);
+        setAccent(accents[(currentIndex + 1) % accents.length]);
+      }
+
+      function runShortcut(action) {
+        if (action === 'theme') setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+        if (action === 'explore') {
+          if (pageShell.classList.contains('is-exploring')) backButton.click();
+          else exploreButton.click();
+        }
+        if (action === 'accent') cycleAccent();
+        if (action === 'help') openShortcutDialog();
+      }
+
+      shortcutClose.addEventListener('click', closeShortcutDialog);
+      shortcutDialog.addEventListener('click', (event) => {
+        if (event.target === shortcutDialog) closeShortcutDialog();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (!shortcutDialog.hidden) {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            closeShortcutDialog();
+            return;
+          }
+          if (event.key === 'Tab') {
+            event.preventDefault();
+            shortcutClose.focus();
+          }
+          return;
+        }
+
+        if (terminalIsActive()) return;
+        if (event.ctrlKey || event.metaKey || event.altKey || isTypingTarget(event.target)) return;
+        const shortcut = SHORTCUTS.find(({ key }) => key.toLowerCase() === event.key.toLowerCase());
+        if (!shortcut) return;
+        event.preventDefault();
+        runShortcut(shortcut.action);
+      });
+
+      let avatarClickCount = 0;
+      let avatarClickTimer;
+      let terminalSession = 0;
+      let terminalQueue = Promise.resolve();
+      const terminalHistory = [];
+      let terminalHistoryIndex = -1;
+      const terminalReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const TERMINAL_COMMANDS = ['about', 'skills', 'stats', 'experience', 'projects', 'contact', 'theme', 'clear', 'exit', 'help', 'whoami'];
+      let terminalAutocompleteState;
+      let terminalInputWasFocusedBeforeChip = false;
+
+      function terminalIsActive() {
+        return !terminalMode.hidden;
+      }
+
+      function terminalWait(milliseconds) {
+        return new Promise((resolve) => setTimeout(resolve, milliseconds));
+      }
+
+      function scrollTerminalOutput() {
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        terminalOutput.lastElementChild?.scrollIntoView({ block: 'nearest' });
+      }
+
+      let terminalTyping;
+
+      function finishCurrentTerminalTyping() {
+        if (!terminalTyping) return;
+        terminalTyping.instant = true;
+        terminalTyping.textNode.data = terminalTyping.text;
+        terminalTyping.cursor.remove();
+        scrollTerminalOutput();
+      }
+
+      async function typeTerminalLine(text, className, session) {
+        if (!terminalIsActive() || session !== terminalSession) return;
+        const line = document.createElement('div');
+        line.className = `terminal-line ${className}`;
+        const textNode = document.createTextNode('');
+        const cursor = document.createElement('span');
+        cursor.className = 'terminal-cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+        line.append(textNode, cursor);
+        terminalOutput.appendChild(line);
+        scrollTerminalOutput();
+
+        const typing = { text, textNode, cursor, instant: terminalReducedMotion };
+        terminalTyping = typing;
+        if (terminalReducedMotion) {
+          textNode.data = text;
+        } else {
+          for (const character of text) {
+            if (!terminalIsActive() || session !== terminalSession) return;
+            if (typing.instant) break;
+            textNode.data += character;
+            scrollTerminalOutput();
+            await terminalWait(14);
+          }
+          if (typing.instant) textNode.data = text;
+        }
+        cursor.remove();
+        if (terminalTyping === typing) terminalTyping = null;
+      }
+
+      function appendTerminalLinkLine(label, text, href, session) {
+        if (!terminalIsActive() || session !== terminalSession) return;
+        const line = document.createElement('div');
+        line.className = 'terminal-line terminal-output-line';
+        line.append(document.createTextNode(label));
+        const link = document.createElement('a');
+        link.className = 'terminal-link';
+        link.href = href;
+        link.textContent = text;
+        if (href.endsWith('.pdf')) {
+          link.download = '';
+        } else if (!href.startsWith('mailto:')) {
+          link.target = '_blank';
+          link.rel = 'noreferrer';
+        }
+        line.appendChild(link);
+        terminalOutput.appendChild(line);
+        scrollTerminalOutput();
+      }
+
+      function queueTerminalWork(work) {
+        terminalQueue = terminalQueue.then(() => work(terminalSession));
+        return terminalQueue;
+      }
+
+      function statValue(key) {
+        const stat = CONFIG.stats.find((item) => item.key === key);
+        return key === 'technologies' ? roundedTechnologyLabel(CONFIG.allSkills.length) : stat?.value || '';
+      }
+
+      function normalizeSkillName(skillName) {
+        return skillName.trim().toLowerCase().replace(/\.js$/, '').replace(/\s+/g, '');
+      }
+
+      function getAdditionalSkills() {
+        const coreNames = new Set(CONFIG.skills.map(normalizeSkillName));
+        return CONFIG.allSkills.filter((skillName) => !coreNames.has(normalizeSkillName(skillName)));
+      }
+
+      async function printTerminalSkills(session) {
+        await typeTerminalLine(`core:  ${CONFIG.skills.join(', ')}`, 'terminal-output-line', session);
+        await typeTerminalLine(`more:  ${getAdditionalSkills().join(', ') || '(none)'}`, 'terminal-output-line', session);
+        await typeTerminalLine(`total: ${roundedTechnologyLabel(CONFIG.allSkills.length)} technologies`, 'terminal-output-line', session);
+      }
+
+      async function printTerminalProjects(session) {
+        for (const project of CONFIG.projects) {
+          await typeTerminalLine(project.name, 'terminal-output-line', session);
+          await typeTerminalLine(`  description: ${project.description}`, 'terminal-output-line', session);
+          await typeTerminalLine(`  tech: ${project.tech}`, 'terminal-output-line', session);
+          for (const link of project.links) appendTerminalLinkLine('  link: ', link.label, link.href, session);
+        }
+      }
+
+      function printTerminalContact(session) {
+        appendTerminalLinkLine('email: ', CONFIG.contact.email, `mailto:${CONFIG.contact.email}`, session);
+        appendTerminalLinkLine('github: ', CONFIG.contact.github, CONFIG.contact.github, session);
+        appendTerminalLinkLine('resume: ', CONFIG.contact.resume, CONFIG.contact.resume, session);
+      }
+
+      async function printTerminalExperience(session) {
+        await typeTerminalLine(`summary: ${CONFIG.experience.summary}`, 'terminal-output-line', session);
+        await typeTerminalLine(`domains: ${CONFIG.experience.domains.join(', ')}`, 'terminal-output-line', session);
+        await typeTerminalLine(`delivery: ${CONFIG.experience.delivery.join(', ')}`, 'terminal-output-line', session);
+      }
+
+      async function printTerminalCommand(command, session) {
+        await typeTerminalLine(`$ ${command}`, 'terminal-command', session);
+      }
+
+      function terminalHelpText() {
+        return `commands: ${TERMINAL_COMMANDS.filter((command) => command !== 'whoami').join(', ')}`;
+      }
+
+      function announceTerminalResult(command) {
+        statusMessage.textContent = `${command} command completed.`;
+      }
+
+      async function printTerminalCommandResult(command, session) {
+        if (!terminalIsActive() || session !== terminalSession) return;
+        if (!TERMINAL_COMMANDS.includes(command)) {
+          await typeTerminalLine(`command not found: ${command}. Type help for commands.`, 'terminal-output-line', session);
+        } else if (command === 'help') {
+          await typeTerminalLine(terminalHelpText(), 'terminal-output-line', session);
+        } else if (command === 'whoami') {
+          await typeTerminalLine(`${CONFIG.profile.name} — ${CONFIG.profile.role}`, 'terminal-output-line', session);
+        } else if (command === 'about') {
+          await typeTerminalLine(CONFIG.profile.intro, 'terminal-output-line', session);
+        } else if (command === 'skills') {
+          await printTerminalSkills(session);
+        } else if (command === 'stats') {
+          await typeTerminalLine(`years experience: ${statValue('years')}`, 'terminal-output-line', session);
+          await typeTerminalLine(`technologies: ${statValue('technologies')}`, 'terminal-output-line', session);
+        } else if (command === 'experience') {
+          await printTerminalExperience(session);
+        } else if (command === 'projects') {
+          await printTerminalProjects(session);
+        } else if (command === 'contact') {
+          printTerminalContact(session);
+        } else if (command === 'theme') {
+          terminalMode.classList.toggle('terminal-light');
+          await typeTerminalLine(`terminal theme: ${terminalMode.classList.contains('terminal-light') ? 'light' : 'dark'}`, 'terminal-output-line', session);
+        } else if (command === 'clear') {
+          terminalOutput.replaceChildren();
+        } else if (command === 'exit') {
+          closeTerminalMode();
+        }
+      }
+
+      async function printTerminalBoot(session) {
+        await printTerminalCommand('whoami', session);
+        await typeTerminalLine(`${CONFIG.profile.name} — ${CONFIG.profile.role}`, 'terminal-output-line', session);
+        announceTerminalResult('whoami');
+        await printTerminalCommand('help', session);
+        await typeTerminalLine(terminalHelpText(), 'terminal-output-line', session);
+        await typeTerminalLine('Type a command to explore.', 'terminal-output-line', session);
+        announceTerminalResult('help');
+      }
+
+      function openTerminalMode() {
+        if (terminalIsActive()) return;
+        clearTimeout(avatarClickTimer);
+        terminalSession += 1;
+        terminalQueue = Promise.resolve();
+        terminalOutput.replaceChildren();
+        terminalInput.value = '';
+        terminalHistoryIndex = -1;
+        terminalMode.classList.remove('terminal-light');
+        terminalMode.hidden = false;
+        document.body.classList.add('terminal-active');
+        pageShell.setAttribute('aria-hidden', 'true');
+        if (!shortcutDialog.hidden) shortcutDialog.hidden = true;
+        statusMessage.textContent = 'Terminal mode entered.';
+        terminalInput.focus();
+        queueTerminalWork(printTerminalBoot);
+      }
+
+      function closeTerminalMode() {
+        if (!terminalIsActive()) return;
+        terminalSession += 1;
+        terminalMode.hidden = true;
+        terminalMode.classList.remove('terminal-light');
+        document.body.classList.remove('terminal-active');
+        pageShell.removeAttribute('aria-hidden');
+        terminalInput.value = '';
+        terminalOutput.replaceChildren();
+        statusMessage.textContent = 'Terminal mode exited.';
+        mainContent.focus();
+      }
+
+      function enqueueTerminalCommand(rawCommand, restoreFocus = false) {
+        const command = rawCommand.trim().toLowerCase();
+        if (!command) return;
+        terminalHistory.push(command);
+        terminalHistoryIndex = -1;
+        terminalInput.value = '';
+        queueTerminalWork(async (session) => {
+          await printTerminalCommand(command, session);
+          await printTerminalCommandResult(command, session);
+          if (terminalIsActive() && session === terminalSession && command !== 'exit') announceTerminalResult(command);
+        });
+        if (restoreFocus) terminalInput.focus();
+      }
+
+      function longestCommonPrefix(values) {
+        if (!values.length) return '';
+        let prefix = values[0];
+        values.slice(1).forEach((value) => {
+          let index = 0;
+          while (index < prefix.length && index < value.length && prefix[index] === value[index]) index += 1;
+          prefix = prefix.slice(0, index);
+        });
+        return prefix;
+      }
+
+      function autocompleteTerminalCommand() {
+        const query = terminalInput.value.trim().toLowerCase();
+        const matches = TERMINAL_COMMANDS.filter((command) => command.startsWith(query));
+        if (!matches.length) {
+          terminalAutocompleteState = null;
+          return;
+        }
+        if (matches.length === 1) {
+          terminalInput.value = matches[0];
+          terminalAutocompleteState = null;
+          return;
+        }
+
+        const prefix = longestCommonPrefix(matches);
+        if (terminalAutocompleteState && terminalInput.value.trim().toLowerCase() === terminalAutocompleteState.prefix) {
+          queueTerminalWork((session) => typeTerminalLine(matches.join('  '), 'terminal-output-line', session));
+          terminalAutocompleteState = null;
+          return;
+        }
+        terminalInput.value = prefix;
+        terminalAutocompleteState = { prefix, matches };
+      }
+
+      function renderTerminalChips() {
+        TERMINAL_COMMANDS.forEach((command) => {
+          const chip = document.createElement('button');
+          chip.className = 'terminal-chip';
+          chip.type = 'button';
+          chip.textContent = command;
+          chip.setAttribute('aria-label', `Run ${command} command`);
+          chip.addEventListener('pointerdown', () => {
+            terminalInputWasFocusedBeforeChip = document.activeElement === terminalInput;
+          });
+          chip.addEventListener('click', (event) => {
+            const touchDevice = window.matchMedia('(pointer: coarse)').matches;
+            enqueueTerminalCommand(command, !touchDevice || event.detail === 0 || terminalInputWasFocusedBeforeChip);
+            terminalInputWasFocusedBeforeChip = false;
+          });
+          terminalChips.appendChild(chip);
+        });
+      }
+
+      renderTerminalChips();
+
+      avatar.addEventListener('click', () => {
+        if (terminalIsActive()) return;
+        avatarClickCount += 1;
+        clearTimeout(avatarClickTimer);
+        avatarClickTimer = setTimeout(() => { avatarClickCount = 0; }, 3000);
+        if (avatarClickCount === 5) {
+          avatarClickCount = 0;
+          openTerminalMode();
+        }
+      });
+
+      terminalForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        enqueueTerminalCommand(terminalInput.value);
+      });
+
+      terminalInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Tab') {
+          if (event.shiftKey) return;
+          event.preventDefault();
+          autocompleteTerminalCommand();
+        } else if (event.key === 'Escape') {
+          event.preventDefault();
+          closeTerminalMode();
+        } else if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          if (!terminalHistory.length) return;
+          terminalHistoryIndex = Math.min(terminalHistoryIndex + 1, terminalHistory.length - 1);
+          terminalInput.value = terminalHistory[terminalHistory.length - 1 - terminalHistoryIndex];
+        } else if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          if (terminalHistoryIndex <= 0) {
+            terminalHistoryIndex = -1;
+            terminalInput.value = '';
+            return;
+          }
+          terminalHistoryIndex -= 1;
+          terminalInput.value = terminalHistory[terminalHistory.length - 1 - terminalHistoryIndex];
+        }
+      });
+
+      terminalInput.addEventListener('input', () => {
+        terminalAutocompleteState = null;
+      });
+
+      terminalMode.addEventListener('pointerdown', finishCurrentTerminalTyping);
+      document.addEventListener('keydown', () => {
+        if (terminalIsActive()) finishCurrentTerminalTyping();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (!terminalIsActive() || event.key !== 'Escape') return;
+        event.preventDefault();
+        closeTerminalMode();
+      });
+    </script>
+  </body>
+</html>
