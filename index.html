@@ -74,6 +74,20 @@
         mask-image: linear-gradient(to bottom, black, transparent 80%);
       }
 
+      body::after {
+        position: fixed;
+        inset: -18%;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(circle at 18% 18%, rgba(79, 209, 173, .14), transparent 30rem), radial-gradient(circle at 84% 78%, rgba(79, 209, 173, .1), transparent 28rem);
+        background: radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--accent-strong) 14%, transparent), transparent 30rem), radial-gradient(circle at 84% 78%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 28rem);
+        opacity: .66;
+        transform: translate3d(var(--pointer-x, 0px), var(--pointer-y, 0px), 0);
+        transition: transform 700ms ease-out;
+        animation: ambientBreath 9s ease-in-out infinite;
+        content: "";
+      }
+
       button, a { font: inherit; }
       button { cursor: pointer; }
       button:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; box-shadow: 0 0 0 6px var(--accent); }
@@ -251,6 +265,7 @@
       @keyframes cardIn { from { opacity: 0; transform: translateY(-120px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
       @keyframes panelIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+      @keyframes ambientBreath { 0%, 100% { opacity: .52; } 50% { opacity: .78; } }
       @media (max-width: 600px) { .details-heading { display: block; } .back-button { margin-top: 16px; } .project-grid { grid-template-columns: 1fr; } .project-card { min-height: 0; } }
       @media (max-width: 480px) { .page-shell { width: min(100% - 22px, 680px); padding: 15px 0; } .topbar { gap: 8px; margin-bottom: 10px; } .local-time { max-width: 150px; font-size: .62rem; } .profile-card, .details-panel { border-radius: 18px; padding: 25px 20px; } .avatar { width: 62px; height: 62px; flex-basis: 62px; border-radius: 16px; font-size: 1.2rem; } .identity { gap: 13px; } .action { flex: 1 1 145px; } .stats { gap: 7px; } .stat { padding: 12px 8px; } .stat strong { font-size: 1rem; } .stat span { font-size: .58rem; } }
       @media (max-width: 400px) { .local-time { flex: 1 1 auto; max-width: none; overflow: visible; text-overflow: clip; } .local-time #greeting, .local-time #greeting + span { display: none; } .toolbar-actions { flex: 0 0 auto; gap: 5px; } .color-picker { gap: 4px; padding-right: 6px; padding-left: 6px; } .theme-toggle { padding: 7px 8px; font-size: .65rem; } }
@@ -586,6 +601,15 @@
 
       let revealCloseTimer;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('pointermove', (event) => {
+          const offsetX = (event.clientX / window.innerWidth - 0.5) * 18;
+          const offsetY = (event.clientY / window.innerHeight - 0.5) * 14;
+          document.documentElement.style.setProperty('--pointer-x', `${offsetX.toFixed(1)}px`);
+          document.documentElement.style.setProperty('--pointer-y', `${offsetY.toFixed(1)}px`);
+        }, { passive: true });
+      }
 
       function openReveal(panel, trigger) {
         clearTimeout(revealCloseTimer);
