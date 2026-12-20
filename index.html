@@ -171,7 +171,7 @@
       .stat strong { display: block; margin-bottom: 5px; color: var(--accent); font-size: 1.2rem; }
       .stat span { color: var(--faint); font: .68rem "SFMono-Regular", Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
       .skills-reveal { max-height: 0; margin: -16px 0 0; overflow: hidden; border: 1px solid transparent; border-radius: 12px; padding: 0 14px; background: rgba(134, 230, 202, 0.04); background: color-mix(in srgb, var(--accent) 4%, transparent); opacity: 0; transform: translateY(-8px); transition: max-height 220ms ease, margin 220ms ease, padding 220ms ease, border-color 220ms ease, opacity 180ms ease, transform 220ms ease; }
-      .skills-reveal.is-open { max-height: 240px; margin: -2px 0 0; border-color: var(--line); padding: 14px; opacity: 1; transform: translateY(0); }
+      .skills-reveal.is-open { margin: -2px 0 0; border-color: var(--line); padding: 14px; opacity: 1; transform: translateY(0); }
       .skills-reveal-label { margin: 0 0 10px; color: var(--faint); font: .68rem "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
       .skills-reveal-list { gap: 7px; }
       .skills-reveal-list .skill, .experience-list .skill { padding: 7px 9px; font-size: .72rem; }
@@ -623,7 +623,10 @@
 
       function refreshRevealHeights() {
         [skillsReveal, experienceReveal].forEach((panel) => {
-          if (panel.classList.contains('is-open')) panel.style.maxHeight = `${panel.scrollHeight}px`;
+          if (panel.classList.contains('is-open')) {
+            panel.style.maxHeight = 'none';
+            panel.style.maxHeight = `${panel.scrollHeight}px`;
+          }
         });
       }
 
